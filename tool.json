@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "streetnamesakes",
+  "title": "Street Namesakes",
+  "description": "Find the origins, former names and designation dates of Montréal streets, parks and public places.",
+  "category": "places",
+  "tags": [
+    "Canada",
+    "Québec",
+    "Montréal",
+    "street names",
+    "history"
+  ],
+  "icon": "map",
+  "url": "/streetnamesakes/",
+  "source": "https://github.com/jsdyer/streetnamesakes",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Montréal’s historical directory documents the naming of streets, parks and public places.",
+    "cadence": "Monthly"
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Montréal street name origins – saved results"
   }
 }

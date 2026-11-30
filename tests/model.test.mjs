@@ -1,21 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import {prepare,searchRecords} from '../web/model.mjs';
+const data=prepare([{id:'a',title:'Allée des Érables',history:'Du parc de l’été.',type:'voie',boroughs:['A','B'],topics:['Trees'],former:'Royal'},{id:'b',title:'Un autre parc',history:'Une mare.',type:'parc',boroughs:['B'],topics:[],former:''}]);
+test('matches accents, former names, and multiple boroughs',()=>{
+  for(const q of ['erables','royal',"l'été"]){assert.equal(searchRecords(data,{query:q,borough:'B'}).length,1);}
+  assert.equal(searchRecords(data,{type:'parc',topic:'Trees'}).length,0);
+  assert.equal(searchRecords(data,{id:'a'})[0].title,'Allée des Érables');
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

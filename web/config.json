@@ -1,0 +1,56 @@
+{
+  "heading": "Montréal street name origins",
+  "default": {
+    "query": "Meaux",
+    "borough": "",
+    "type": ""
+  },
+  "sources": [
+    {
+      "id": "montreal",
+      "label": "Ville de Montréal",
+      "source": "Ville de Montréal, Répertoire historique des toponymes",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/vmtl-toponymes",
+      "license": "Creative Commons Attribution 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "files": {
+        "municipal.csv": "https://donnees.montreal.ca/dataset/2985215a-a049-4229-81bc-c22f99edb9f7/resource/ea5edde7-cdf6-4bc7-9f37-dd848ba359cb/download/toponymes.csv"
+      },
+      "creator": "Ville de Montréal",
+      "note": "The municipal historical place-name register records official designations, boroughs, prior names and French-language accounts of their origins."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "rue-de-meaux",
+      "title": "Why is rue de Meaux in Saint-Léonard called Meaux?",
+      "id": "5387"
+    },
+    {
+      "slug": "boulevard-saint-laurent",
+      "title": "The origins of Montréal’s boulevard Saint-Laurent",
+      "id": "2019"
+    },
+    {
+      "slug": "womens-history-in-montreal",
+      "title": "Montréal streets and parks linked to women’s history",
+      "topic": "Femmes et histoire des femmes"
+    }
+  ],
+  "related": [
+    [
+      "Address Chronicle",
+      "https://coolcode.ca/addresschronicle/"
+    ],
+    [
+      "Public Art Atlas",
+      "https://coolcode.ca/publicartatlas/"
+    ],
+    [
+      "Canadian place names",
+      "https://coolcode.ca/namesforget/"
+    ]
+  ],
+  "searchTitle": "Montréal street name origins, dates and former names",
+  "directoryTitle": "Montréal street and place-name histories"
+}

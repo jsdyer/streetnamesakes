@@ -18,10 +18,30 @@
   "data_info": {
     "mode": "snapshot",
     "detail": "Montréal’s historical directory documents the naming of streets, parks and public places.",
-    "cadence": "Monthly"
+    "cadence": "Monthly",
+    "probes": [
+      {
+        "label": "Source checked",
+        "url": "https://coolcode.ca/streetnamesakes/data/index.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "municipal place-name records"
+        }
+      }
+    ]
   },
   "result_directory": {
     "path": "results/",
     "title": "Montréal street name origins – saved results"
+  },
+  "dataset": {
+    "title": "Montréal street and park name histories",
+    "file": "data/records.json",
+    "format": "JSON"
   }
 }

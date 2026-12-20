@@ -2,9 +2,9 @@ export function fold(value) {
   return String(value).normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('fr-CA').replace(/[’‘]/g,"'").trim();
 }
 export const typeLabel = {voie:'Street', parc:'Park', voieparc:'Street and park'};
-export function searchRecords(rows, {query='',borough='',topic='',type='',id=''} = {}) {
+export function searchRecords(rows, {query='',borough='',topic='',type='',id='',former=false} = {}) {
   const words = fold(query).split(/\s+/u).filter(Boolean);
-  const matches = rows.filter(r => (!id || r.id === id) && (!borough || r.boroughs.includes(borough)) &&
+  const matches = rows.filter(r => (!id || r.id === id) && (!former || Boolean(r.former)) && (!borough || r.boroughs.includes(borough)) &&
     (!topic || r.topics.includes(topic)) && (!type || r.type === type) &&
     (!words.length || words.every(w => r.searchText.includes(w))));
   if (words.length) {

@@ -6,3 +6,130 @@
 main, section, article, form, label, select { min-width: 0; }
 select { width: 100%; max-width: 100%; }
 .history, .saved, footer { overflow-wrap: anywhere; }
+
+/* Street directory and engraved enamel street signs */
+:root {--ink:#18363a;--muted:#455953;--accent:#104e48;--paper:#fbf7ec;--tint:#e5ede5;--rule:#b8c6b9}
+header,main,footer {width:min(100% - 2.25rem,73rem)}
+header {padding:.85rem 0}
+header a:hover {text-decoration:underline}
+main:has(#lookup) {
+  display:grid;
+  grid-template-columns:43% 57%;
+  align-items:center;
+  padding-top:1.2rem;
+}
+main:has(#lookup)>* {grid-column:1/-1;min-width:0}
+main:has(#lookup)::before {
+  content:"";
+  grid-area:1/2/3/3;
+  width:100%;
+  align-self:end;
+  aspect-ratio:640/256;
+  background:url(./walkups.svg) right bottom / contain no-repeat;
+}
+main:has(#lookup)>h1 {
+  position:relative;
+  grid-area:1/1/2/2;
+  align-self:end;
+  width:fit-content;
+  max-width:100%;
+  padding:.35em .55em .42em;
+  color:#fffdf4;
+  background:#184e42;
+  box-shadow:inset 0 0 0 4px #184e42,inset 0 0 0 6px #f7f4df,0 4px 0 #102e29;
+  border-radius:.22em;
+  font:750 clamp(2rem,3.65vw,3.25rem)/1.04 system-ui,sans-serif;
+  letter-spacing:-.055em;
+  margin:0;
+  text-align:center;
+}
+main:has(#lookup)>h1::before,main:has(#lookup)>h1::after {
+  position:absolute;
+  content:"";
+  top:49%;
+  left:.27em;
+  width:.11em;
+  aspect-ratio:1;
+  border-radius:100%;
+  background:#f8f3d4;
+}
+main:has(#lookup)>h1::after {left:auto;right:.27em}
+main:has(#lookup)>.intro {grid-area:2/1/3/2;align-self:start;margin:1.1rem 0 1.4rem;font-size:clamp(.98rem,1.4vw,1.1rem);max-width:42ch}
+#lookup {
+  grid-row:3;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  margin:0;
+  padding:1.2rem 1.5rem;
+  border:0;
+  border-top:4px solid #193937;
+  color:#fffdf5;
+  background:#1a4845;
+  border-radius:0 0 .45rem .45rem;
+  gap:1rem;
+}
+.filters {grid-column:1/-1;display:grid;grid-template-columns:1.2fr .88fr 1.15fr auto auto;gap:.75rem;align-items:end}
+#lookup label {font-size:.92rem}
+#lookup input,#lookup select {font-size:1rem;font-weight:500;min-width:0;text-overflow:ellipsis;border:0}
+#lookup :is(select,input,button) {min-height:2.85rem}
+#lookup button[type=submit] {background:#ffcf6b;border-color:#ffcf6b;color:#162f2a;padding-inline:1.4rem}
+#lookup button[type=submit]:hover {background:#ffe19c}
+#lookup button.secondary {background:transparent;border-color:#a4c7b3;color:#fffdf5}
+#lookup button.secondary:hover {background:#2b605c}
+#lookup .former {display:flex;align-items:center;min-height:2.85rem;cursor:pointer}
+#lookup .former input {min-height:0;width:1.2rem;height:1.2rem;margin:0 .2rem 0 0;accent-color:#ffcf6b}
+#lookup :focus-visible {outline-color:#ffcf6b;outline-offset:4px}
+#q,.solo,#list-start {scroll-margin-top:7rem}
+.scope {grid-row:4;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem .8rem;margin-top:.9rem}
+.scope .meta {margin:0}
+#random {background:#fffdf5;color:#18463d;border-color:#779085;font-size:.91rem}
+#random:hover {background:var(--tint)}
+.commitments {font-size:.85rem;margin:.75rem 0 .55rem}
+#status {margin:.9rem 0;font-weight:680}
+#reader,.actions {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+#reader {padding-bottom:1.1rem}
+.history {max-width:none;margin-bottom:1rem;background:#fffdf8;border:1px solid #ced4c7;padding:1.25rem 1.5rem;border-left:5px solid #aa4c32}
+.history h3 {font-size:clamp(1.4rem,2.5vw,1.9rem);letter-spacing:-.035em;margin-top:0}
+.history p,.history details {max-width:82ch}
+.history .meta {font-weight:650;color:#84422b}
+.history .actions {margin-top:1rem}
+.actions button {font-size:.9rem}
+#rows {scroll-margin-top:7rem}
+.history summary {text-decoration:underline;text-underline-offset:.22rem;color:var(--accent)}
+.pager {flex-wrap:wrap}
+#edit {margin-left:auto}
+button:enabled:hover {background:#27645b}
+button.secondary:enabled:hover {background:#e7ede1}
+@media(max-width:980px){
+  .filters {grid-template-columns:1fr 1fr 1fr}
+  .former {grid-column:1/3}
+  #lookup {gap:.75rem;padding:1rem}
+}
+@media(max-width:720px) {
+  main:has(#lookup) {grid-template-columns:minmax(0,1fr);padding-top:.8rem}
+  main:has(#lookup)>h1 {grid-area:1/1;justify-self:center;max-width:100%;font-size:clamp(1.7rem,6.6vw,2.1rem);padding:.46em .76em .48em}
+  main:has(#lookup)>h1::before {left:.4em}
+  main:has(#lookup)>h1::after {right:.4em}
+  main:has(#lookup)>.intro {grid-area:2/1;text-align:center;font-size:.97rem;justify-self:center;margin:.95rem 0 .2rem}
+  main:has(#lookup)::before {grid-area:3/1;max-width:25rem;justify-self:center}
+  #lookup {grid-row:4;grid-template-columns:1fr}
+  .scope {grid-row:5}
+  .filters {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .filters>label:nth-child(3) {grid-column:1/-1}
+  .former {grid-column:auto;line-height:1.25}
+  .former input {flex:none}
+  .history {padding:1rem}
+  #reader {gap:.55rem}
+  #reader button {flex:1 0 auto}
+  #reader #back {order:1}
+  #edit {margin:0}
+}
+@media(max-width:410px){
+  header,main,footer {width:calc(100% - 1.4rem)}
+  .filters {gap:.65rem .55rem}
+  #lookup {padding:.85rem}
+  #lookup label {font-size:.88rem}
+  #lookup select {padding-inline:.35rem}
+  #clear {padding:.5rem .3rem;font-size:.93rem}
+  .pager button {flex:1 1 auto}
+}

@@ -1,10 +1,30 @@
 <form id="lookup">
-<label>Street, former name or words in its history<input type="search" id="q" name="q" value="Meaux" autocomplete="off"></label>
-<label>Borough<select id="borough"><option value="">All boroughs</option></select></label>
-<label>Place type<select id="type"><option value="">All types</option></select></label>
-<label>City topic<select id="topic"><option value="">All topics</option></select></label>
-<button>Find place names</button><button type="button" class="secondary" id="clear">Clear filters</button></form>
-<p class="meta">{{count}} municipal place-name records · Source checked {{checked}}</p>
-<p id="status" role="status">Loading the municipal directory…</p><div id="rows"></div><nav aria-label="Results pages" class="pager"><button id="prev" disabled>Previous</button><button id="next" disabled>Next</button></nav>
+  <label class="query">Street, former name or words in its history<input type="search" id="q" name="q" value="Meaux" autocomplete="off" placeholder="Try Jeanne-Mance or Saint-Laurent"></label>
+  <button type="submit">Find place names</button>
+  <div class="filters">
+    <label>Borough<select id="borough"><option value="">All boroughs</option></select></label>
+    <label>Place type<select id="type"><option value="">All types</option></select></label>
+    <label>City topic<select id="topic"><option value="">All topics</option></select></label>
+    <label class="former"><input type="checkbox" id="former">Has a former name</label>
+    <button type="button" class="secondary" id="clear">Clear filters</button>
+  </div>
+</form>
+<div class="scope">
+  <p class="meta">{{count}} municipal place-name records · Source checked {{checked}}</p>
+  <button type="button" id="random" disabled>Random Montréal place</button>
+</div>
+<div id="list-start" tabindex="-1">
+  <p id="status" role="status">Loading the municipal directory…</p>
+  <nav id="reader" aria-label="Read individual histories" hidden>
+    <button id="earlier">← Previous match</button>
+    <button id="back" class="secondary">Return to list</button>
+    <button id="later">Next match →</button>
+  </nav>
+</div>
+<div id="rows"></div>
+<nav aria-label="Results pages" class="pager">
+  <button id="prev" disabled>Previous</button><button id="next" disabled>Next</button>
+  <button id="edit" class="secondary">Edit search</button>
+</nav>
 <p><a href="data/records.json" download>Download the searchable Montréal records (JSON)</a></p>
 <h2>Saved place histories</h2>{{saved}}

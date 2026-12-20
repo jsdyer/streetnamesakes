@@ -7,3 +7,10 @@ test('matches accents, former names, and multiple boroughs',()=>{
   assert.equal(searchRecords(data,{type:'parc',topic:'Trees'}).length,0);
   assert.equal(searchRecords(data,{id:'a'})[0].title,'Allée des Érables');
 });
+
+test('former-name filter preserves spelling and applies alongside existing filters',()=>{
+  assert.deepEqual(searchRecords(data,{former:true}).map(r=>r.former), ['Royal']);
+  assert.equal(searchRecords(data,{former:true,query:'ÉRABLES',borough:'B'}).length,1);
+  assert.equal(searchRecords(data,{former:true,type:'parc'}).length,0);
+  assert.equal(searchRecords(data,{former:false}).length,2);
+});

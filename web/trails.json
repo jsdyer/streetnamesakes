@@ -1,0 +1,93 @@
+[
+  {
+    "id":"gilford",
+    "label":"The printer",
+    "question":"How did a printer’s name change on the map?",
+    "records":[
+      {"id":"979","title":"rue Gilford","date":"1876","clues":["Guibord","Hopkins en 1879","1804-1869"]},
+      {"id":"1205","title":"avenue Joseph-Guibord","date":"29 octobre 1987","clues":["1809-1869","rue Gilford"]}
+    ],
+    "steps":[
+      {
+        "id":"1876","label":"1876",
+        "signs":[["Boyer plan","G[UIB]ORD STREET"]],
+        "text":"Montréal printer Joseph Guibord’s name appears on the Boyer family’s 1876 plan for lot 328 in Côte Saint-Louis. Tap 1879 and see what happened to the three letters in gold.",
+        "link":["See the 1876 plan in Justin Bur’s article (French PDF)","https://blogue.histoireplateau.org/pdf/gilfordvsguibord/le-plan-boyer-retrouve.pdf#page=1"]
+      },
+      {
+        "id":"1879","label":"1879","atlas":true,
+        "signs":[["1876 · Boyer plan","G[UIB]ORD"],["1879 · Hopkins atlas","G[ILF]ORD"]],
+        "text":"Three years later, the Hopkins atlas reads Gilford. Montréal’s directory blames a copying error that later maps repeated. Historian Justin Bur found the earlier plan and leaves one question open. Did someone change the name deliberately?",
+        "link":["Read Justin Bur’s findings (French PDF)","https://blogue.histoireplateau.org/pdf/gilfordvsguibord/le-plan-boyer-retrouve.pdf#page=1"]
+      },
+      {
+        "id":"1987","label":"1987",
+        "signs":[["Street","rue G[ilf]ord"],["Separate avenue","avenue Joseph-G[uib]ord"]],
+        "text":"On October 29, 1987, the city gave the printer a second street. Rue Gilford kept its spelling. Avenue Joseph-Guibord carries his full name in a different borough. Even the two city entries disagree on a number. Can you find it?",
+        "link":["Read Québec’s entry for the avenue (French)","https://toponymie.gouv.qc.ca/ct/ToposWeb/Fiche.aspx?no_seq=204308"]
+      },
+      {
+        "id":"years","label":"Birth years",
+        "signs":[["rue Gilford","180[4]–1869"],["avenue Joseph-Guibord","180[9]–1869"]],
+        "text":"The rue Gilford entry gives 1804. The avenue’s entry gives 1809. Both cite the city’s 1995 directory. The Dictionary of Canadian Biography gives March 31, 1809 in Sainte-Anne-de-Varennes. You can still see both dates in the original French below.",
+        "link":["Check Joseph Guibord’s biography","https://www.biographi.ca/en/bio/guibord_joseph_9E.html"]
+      }
+    ]
+  },
+  {
+    "id":"dunver",
+    "label":"The frigate",
+    "question":"Can you find a warship in Verdun?",
+    "records":[
+      {"id":"6788","title":"rue de Verdun","clues":["nom de la ville"]},
+      {"id":"3941","title":"rue Dunver","date":"1947","clues":["H.M.C.S. Dunver","syllabes du mot Verdun","1942 à 1946"]}
+    ],
+    "steps":[
+      {
+        "id":"town","label":"Town",
+        "signs":[["Town name","[VER]DUN"]],
+        "text":"The Canadian navy wanted to name a frigate after Verdun. Britain already had a destroyer called HMS Verdun. What could the navy do with the same six letters? Try swapping the syllables.",
+        "link":["Read the Royal Canadian Navy’s ship history","https://www.canada.ca/en/navy/services/history/ships-histories/dunver.html"]
+      },
+      {
+        "id":"ship","label":"Ship",
+        "signs":[["Town","[VER]DUN"],["Canadian frigate","HMCS DUN[VER]"]],
+        "text":"The last syllable came first. HMCS Dunver carried the town’s name to sea. Montréal dates its service from 1942. The Royal Canadian Navy distinguishes the launch in 1942 from the commissioning in Québec City on September 11, 1943.",
+        "link":["Read the Royal Canadian Navy’s ship history","https://www.canada.ca/en/navy/services/history/ships-histories/dunver.html"]
+      },
+      {
+        "id":"1947","label":"1947",
+        "signs":[["Named for the town","rue de [Ver]dun"],["Named for the frigate","rue Dun[ver]"]],
+        "text":"The name came back ashore in 1947. Verdun now has two street names made from the same syllables. Rue de Verdun honours the town itself. Rue Dunver honours the ship that honoured the town. Where did the ship itself end up?"
+      },
+      {
+        "id":"1948","label":"1948",
+        "signs":[["The name · Québec","rue Dunver"],["The hull · British Columbia","Royston"]],
+        "text":"A year after the street got its name, the frigate’s hull became part of a breakwater at Royston on Vancouver Island. The same ship left its mark on a Montréal street and a stretch of the Pacific coast.",
+        "link":["Find Royston in the Royal Canadian Navy’s history","https://www.canada.ca/en/navy/services/history/ships-histories/dunver.html"]
+      }
+    ]
+  },
+  {
+    "id":"smith",
+    "label":"The tunnel",
+    "question":"Why would two streets trade names?",
+    "records":[
+      {"id":"2101","title":"rue Smith","former":"","clues":["au nord de la rue Wellington","23 juillet 1953","intervertissent les noms Wellington et Smith"]},
+      {"id":"2255","title":"rue Wellington","clues":["duc de Wellington"]}
+    ],
+    "steps":[
+      {
+        "id":"before","label":"Before",
+        "signs":[["Smith section","rue [Smith]"],["Wellington section","rue Wellington"]],
+        "text":"Montréal’s account puts the original rue Smith north of rue Wellington in Le Sud-Ouest. In 1953 the city wanted to help drivers find their way through the Wellington tunnel. Try the switch to see what happened to the names."
+      },
+      {
+        "id":"1953","label":"July 23, 1953",
+        "signs":[["Former Smith section","rue Wellington"],["Former Wellington section","rue [Smith]"]],
+        "text":"On July 23, 1953, the city exchanged the names along a stretch about as long as the old rue Smith. The swap covered only part of Wellington. The clue is in the last sentence of the Smith entry, even though its former-name field is empty.",
+        "link":["Read Québec’s entry for rue Smith (French)","https://toponymie.gouv.qc.ca/ct/ToposWeb/Fiche.aspx?no_seq=215135"]
+      }
+    ]
+  }
+]

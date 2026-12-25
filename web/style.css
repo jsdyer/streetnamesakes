@@ -133,3 +133,67 @@ button.secondary:enabled:hover {background:#e7ede1}
   #clear {padding:.5rem .3rem;font-size:.93rem}
   .pager button {flex:1 1 auto}
 }
+
+/* Give street histories a place on the first screen while keeping search one tap away. */
+main:has(#lookup) > .commitments {grid-row:3}
+main:has(#lookup) > #signs {grid-row:4}
+main:has(#lookup) > #lookup {grid-row:5}
+main:has(#lookup) > .scope {grid-row:6}
+#signs,#lookup {scroll-margin-top:1rem}
+#signs {border-top:3px solid #18363a;background:#f3ecda;padding:1rem clamp(.8rem,2vw,1.5rem);margin:.5rem 0 1rem}
+#signs h2 {font-size:clamp(1.55rem,3vw,2.15rem);margin:.75rem 0;letter-spacing:-.032em}
+.trail-bar,.trail-footer,#trails,#stops {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+.trail-bar {justify-content:space-between}
+.trail-bar a,.trail-footer a,#further {font-weight:650;font-size:.92rem}
+#trails,#stops {gap:.32rem}
+#signs button {font-size:.93rem}
+#trails button,#stops button {background:transparent;border-color:transparent;color:var(--ink);padding:.45rem .7rem}
+#trails button {border-radius:0;border-bottom:3px solid #bdc1ac}
+#trails button[aria-pressed=true] {border-bottom-color:#913b25;color:#872e16}
+#stops button {border-color:#84978b;background:#fffdf6;font-variant-numeric:tabular-nums}
+#stops button[aria-pressed=true] {background:#184e42;border-color:#184e42;color:#fff}
+#trails button:hover,#stops button[aria-pressed=false]:hover {background:#fae1a5}
+.spread {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.4rem;align-items:center;margin:1rem 0}
+#plates {display:grid;gap:.55rem;text-align:center}
+#plates>div {position:relative;color:#fffdf4;background:#164c43;box-shadow:inset 0 0 0 3px #164c43,inset 0 0 0 5px #f9f2d8,0 3px 0 #102e29;border-radius:.5rem;padding:.7rem 1.4rem}
+#plates>div::before,#plates>div::after {position:absolute;content:"";top:48%;left:.6rem;width:.3rem;aspect-ratio:1;border-radius:100%;background:#f8f3d4}
+#plates>div::after {left:auto;right:.6rem}
+#plates span {display:block;font-size:.82rem;font-weight:600}
+#plates strong {display:block;font-size:clamp(1.15rem,2.25vw,1.75rem);line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere}
+#plates mark {color:#ffcf6b;background:transparent}
+#caption {margin:0;max-width:60ch;font-size:1.04rem}
+#further {display:inline-block;margin-top:.6rem}
+#advance {background:#8c381e;border-color:#8c381e;color:white}
+#advance:hover {background:#722a13}
+#evidence {margin:.85rem 0 0;overflow-wrap:anywhere}
+#evidence summary {padding:.35rem 0;color:var(--accent)}
+#originals {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+#originals article {padding:.6rem 0}
+#originals h3 {margin:0}
+#originals [lang=fr] {hyphens:auto}
+@media(max-width:720px) {
+  main:has(#lookup) > .commitments {grid-row:4;text-align:center}
+  main:has(#lookup) > #signs {grid-row:5}
+  main:has(#lookup) > #lookup {grid-row:6}
+  main:has(#lookup) > .scope {grid-row:7}
+  .spread,#originals {grid-template-columns:1fr;gap:.85rem}
+  #signs {padding:.8rem .65rem}
+  #trails,#stops {width:100%}
+  #trails button,#stops button {padding:.4rem .3rem;flex:auto;font-size:.86rem}
+  #caption {font-size:.98rem}
+  #plates strong {font-size:1.24rem}
+}
+@media(max-width:355px) {
+  #trails button,#stops button {padding:.25rem .15rem;font-size:.8rem}
+}
+#atlas {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:1.4rem;margin:1rem 0}
+#zoom {padding:.25rem;display:block;overflow:hidden;cursor:zoom-in}
+#scan {display:block;overflow:hidden;position:relative}
+#scan img {width:100%;height:auto;display:block;transform-origin:100% 15%}
+#zoom[aria-pressed=true] {cursor:zoom-out}
+#zoom[aria-pressed=true] img {transform:scale(3.75)}
+#zoom-label {display:block;padding:.45rem 0}
+#atlas figcaption {font-size:.9rem;line-height:1.55;max-width:47ch}
+@media(max-width:720px) {
+  #atlas {grid-template-columns:1fr;gap:.5rem}
+}

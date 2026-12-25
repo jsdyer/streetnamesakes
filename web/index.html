@@ -1,3 +1,35 @@
+<section id="signs" hidden aria-labelledby="puzzle">
+  <div class="trail-bar">
+    <div id="trails" role="group" aria-label="Montréal name stories"></div>
+    <a href="#lookup">Skip to search ↓</a>
+  </div>
+  <h2 id="puzzle"></h2>
+  <div id="stops" role="group" aria-label="Choose a point in this story"></div>
+  <div class="spread" aria-live="polite" aria-atomic="true">
+    <div id="plates"></div>
+    <div class="story-copy">
+      <p id="caption"></p>
+      <a id="further"></a>
+    </div>
+  </div>
+  <figure id="atlas" hidden>
+    <button type="button" id="zoom" aria-pressed="false">
+      <span id="scan"><img width="960" height="592" alt="Hopkins atlas detail. Gilford runs across the top right, crossing Chambord above Mount Royal."></span>
+      <span id="zoom-label">Zoom in on Gilford +</span>
+    </button>
+    <figcaption>Can you find Gilford above Mount Royal? <br>H. W. Hopkins, 1879 · BAnQ · <a href="https://commons.wikimedia.org/wiki/File:Montr%C3%A9al_1879._Le_Plateau_Mont_Royal._(5242596027).jpg">Detail by Philippe Du Berger</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Resized, cropped on zoom.</figcaption>
+  </figure>
+  <div class="trail-footer">
+    <button type="button" id="advance"></button>
+    <a id="sign-link">Link to this step</a>
+  </div>
+  <details id="evidence">
+    <summary>Compare the city’s French entries</summary>
+    <div id="originals"></div>
+    <p class="meta">Ville de Montréal · Directory checked {{checked}} · <a id="municipal">City CSV</a> · Match the record numbers in <code>id_rire</code> and read <code>history</code>. The signs illustrate the names and dates.</p>
+  </details>
+</section>
+<noscript><p>Compare rue Gilford with avenue Joseph-Guibord in the <a href="#sources">municipal directory</a>. For the earlier spelling see <a href="https://blogue.histoireplateau.org/pdf/gilfordvsguibord/le-plan-boyer-retrouve.pdf#page=1">Justin Bur’s reproduction of the Boyer plan (French PDF)</a>.</p></noscript>
 <form id="lookup">
   <label class="query">Street, former name or words in its history<input type="search" id="q" name="q" value="Meaux" autocomplete="off" placeholder="Try Jeanne-Mance or Saint-Laurent"></label>
   <button type="submit">Find place names</button>

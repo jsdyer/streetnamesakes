@@ -3,10 +3,18 @@
 Browse the City of Montréal’s histories of streets, parks and other named places. Search accented spellings, a former name, or a word in a municipal account. [Open Street Namesakes](https://coolcode.ca/streetnamesakes/) · [Saved histories](https://coolcode.ca/streetnamesakes/results/)
 
 <!-- coolcode:guide -->
-Watch the gold letters in Guibord change as you move from the 1876 plan to the 1879 atlas. Zoom in on Gilford, then compare the birth years Montréal gives the printer. Try the frigate to follow Verdun’s name to Vancouver Island, or the tunnel to see two streets trade names. Search separately by borough, former name or words in the city’s French accounts.
+Montréal had two streets called Stanley. Drag one letter on the sign, or tap the letter and then its new spot. Check the city’s French account for a name missing from the former-name field. Try another old sign, or open Map stories to see Guibord turn into Gilford on an 1879 atlas.
 <!-- /coolcode:guide -->
 
-Select **Has a former name** to limit results to places with an earlier name in the municipal record. Use **Read one at a time** to move through the full selection, then **Return to list** to resume on the page containing that place. **Random Montréal place** clears the current filters to pick from the whole directory. A place’s permanent link still opens just that record.
+## Fix a street sign
+
+[Play the Stanley puzzle](https://coolcode.ca/streetnamesakes/#puzzle=stanley&view=play) · [See the answer](https://coolcode.ca/streetnamesakes/#puzzle=stanley&view=answer) · [Read Montréal’s entry](https://coolcode.ca/streetnamesakes/?q=Tansley&story=2138)
+
+Montréal’s entry 2138 describes the anagram adopted on May 31, 1894. In the puzzle, moving the S after the N changes Stanley to Tansley. Keyboard users can tab to each tile and choose it with Enter or Space. **Next sign** offers other earlier names with three possible answers drawn from the city directory. **Copy puzzle** shares a fresh attempt and **Copy answer** links straight to the explanation. The illustrated street is imaginary.
+
+Select **Has a former name** to include [records with a city-supplied former name](https://coolcode.ca/streetnamesakes/?former=1&origin=city#rows) and [additional names found in the histories](https://coolcode.ca/streetnamesakes/?former=1&origin=history#rows). Use the source menu to separate them. CoolCode reviewed 16 more accounts where the municipal `former_name` field was blank. These are selected examples and the city may describe further changes elsewhere. Each puzzle highlights the earlier spelling in the French text and links to the CSV. The English clues and explanations are editorial summaries.
+
+Use **Read one at a time** to move through the full selection, then **Return to list** to resume on the page containing that place. **Random Montréal place** clears the current filters to pick from the whole directory. A place’s permanent link still opens just that record.
 
 ## Follow the street signs
 
@@ -25,6 +33,8 @@ The [Répertoire historique des toponymes](https://www.donneesquebec.ca/recherch
 The publisher sometimes uses the same numeric ID for eastern and western street segments or supplies no ID for a park. Stable local record links keep those entries distinct using title, borough and type where needed. The city’s ID is shown separately where available. The browser filters a downloaded directory. The address bar stores the current search, page or reading selection. Anyone who receives the link can see those details, and reopening it requests that address from CoolCode.
 
 ## Expand or customize
+
+To add a multiple-choice sign, find an entry in `web/data/records.json` with an empty `former` field. Verify the earlier name in the history. In `web/renames.json` supply a unique lowercase `slug`, the local `id`, exact `title` and `date`, an array of earlier `names` copied verbatim, a distinctive supporting excerpt as `clue`, a short `hint` and an English `note`. Test `#puzzle=slug&view=play` and `#puzzle=slug&view=answer`. A changed title, date, former-name field, name or excerpt retires that puzzle until reviewed. The directory still works if the annotation file is unavailable.
 
 To add another story, append an entry to `web/trails.json` with a unique `id`, a short `label`, a `question`, reviewed `records` and ordered `steps`. For each municipal row, supply its local `id`, exact `title` and specific French `clues` from its history. Include `date` or `former` when the story depends on them. Steps need a unique `id`, button `label`, `text`, and `signs` as pairs of caption and spelling. Square brackets highlight a single group of letters. Use `link` for a pair of source label and HTTPS address. Test the resulting `#sign=story.step` link. If evidence changes the browser omits that story and the tests flag it for review before publication.
 

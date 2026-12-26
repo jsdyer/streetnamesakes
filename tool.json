@@ -1,7 +1,7 @@
 {
   "id": "streetnamesakes",
   "title": "Street Namesakes",
-  "description": "Find the origins, former names and designation dates of Montréal streets, parks and public places.",
+  "description": "Fix a Montréal street sign with one move. Find old names hidden in city records.",
   "category": "places",
   "tags": [
     "Canada",
@@ -12,7 +12,12 @@
     "Joseph Guibord",
     "Verdun",
     "Dunver",
-    "history"
+    "history",
+    "Stanley",
+    "Tansley",
+    "street sign puzzle",
+    "Montreal street names",
+    "former names"
   ],
   "icon": "map",
   "url": "/streetnamesakes/",

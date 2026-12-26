@@ -1,4 +1,6 @@
-import {prepare, searchRecords, typeLabel, resolveTrails, trailState} from './model.mjs?v=signs';
+import {resolveRenames,entryLink} from './puzzle-model.mjs';
+import {puzzles,originalHistory} from './puzzle.mjs';
+import {prepare, searchRecords, typeLabel, resolveTrails, trailState} from './model.mjs?v=names';
 const $ = id => document.getElementById(id);
 function el(tag,text) {
   const element=document.createElement(tag);
@@ -18,19 +20,26 @@ async function load(path) {
   return response.json();
 }
 async function start() {
-  const [cfg,index,download,accounts]=await Promise.all([
-    load('config.json'),load('data/index.json'),load('data/records.json'),load('trails.json').catch(()=>[])
+  const [cfg,index,download,accounts,notes]=await Promise.all([
+    load('config.json'),load('data/index.json'),load('data/records.json'),load('trails.json').catch(()=>[]),
+    load('renames.json').catch(()=>[])
   ]);
-  const rows=prepare(download);
+  const entries=resolveRenames(download,notes);
+  const rows=prepare(download,entries);
+  const official=rows.filter(r=>r.former).length;
+  $('coverage').textContent=official+' records have an earlier name in the city field. CoolCode also verified '+
+    entries.length+' more in the history text. This is a selection of stories.';
+  $('history-link').textContent='Hidden names ('+entries.length+')';
   const size=10;
   let page=0, matches=[], story=-1, state;
   function restore() {
     const params=new URLSearchParams(location.search);
-    $('q').value=params.has('q')?params.get('q'):(params.size?'':cfg.default.query);
+    $('q').value=params.has('q')?params.get('q'):(params.size||location.hash.startsWith('#puzzle=')?'':cfg.default.query);
     values($('borough'),index.boroughs.map(b=>[b,b]),(params.size ? params.get('borough') : cfg.default.borough),'All boroughs');
     values($('topic'),index.topics.map(t=>[t,t]),(params.size ? params.get('topic') : cfg.default.topic),'All topics');
     values($('type'),index.types.map(t=>[t,typeLabel[t]||t]),(params.size ? params.get('type') : cfg.default.type),'All types');
     $('former').checked=params.get('former')==='1';
+    $('origin').value=['city','history'].includes(params.get('origin'))?params.get('origin'):'';
     state=readForm(params.get('id') || '');
     matches=searchRecords(rows,state);
     story=matches.findIndex(r=>r.id===params.get('story'));
@@ -41,7 +50,7 @@ async function start() {
   }
   function readForm(id='') {
     return {id,query:$('q').value.trim(),type:$('type').value,borough:$('borough').value,
-      topic:$('topic').value,former:$('former').checked};
+      topic:$('topic').value,former:$('former').checked,origin:$('former').checked?$('origin').value:''};
   }
   function updateUrl() {
     const url=new URL(location.href);
@@ -67,6 +76,7 @@ async function start() {
     navigate();
   }
   function draw() {
+    $('origin-choice').hidden=!state.former;
     const reading=story>=0;
     const start=reading?story:page*size;
     const slice=matches.slice(start,start+(reading?1:size));
@@ -84,7 +94,19 @@ async function start() {
       card.append(h,loc);
       if(row.date)card.append(el('p','Designation: '+row.date));
       if(row.former)card.append(fr('p','Former name: '+row.former));
-      card.append(fr('p',row.history));
+      if(row.rename){
+        const {names,slug}=row.rename;
+        const note=el('div');
+        note.className='history-note';
+        note.append(el('strong','Former name'+(names.length>1?'s':'')+' from the history · '),
+          fr('span',names.join(' · ')),el('p','The city’s former-name field is blank. CoolCode checked the highlighted text below.'));
+        const game=el('a','Play this street puzzle');
+        game.href=location.pathname+entryLink(slug);
+        note.append(game);
+        const source=fr('p');
+        source.append(originalHistory(row,names));
+        card.append(note,source);
+      }else card.append(fr('p',row.history));
       if(row.reference||row.topics.length||row.sourceId) {
         const detail=el('details');detail.append(el('summary','City references and topics'));
         if(row.reference)detail.append(fr('p',row.reference));
@@ -121,9 +143,10 @@ async function start() {
   function reset() {
     for(const k of ['q','type','borough','topic']) $(k).value='';
     $('former').checked=false;
+    $('origin').value='';
   }
   $('lookup').addEventListener('submit',e=>{e.preventDefault();filter(true);});
-  for (const k of ['borough','type','topic','former']) $(k).addEventListener('change',()=>filter());
+  for (const k of ['borough','type','topic','former','origin']) $(k).addEventListener('change',()=>filter());
   $('clear').onclick=()=>{reset();filter();$('q').focus();};
   $('edit').onclick=()=>$('q').focus();
   $('next').onclick=()=>{page++;navigate();};
@@ -144,11 +167,13 @@ async function start() {
     read(Math.floor(Math.random()*rows.length));
   };
   restore();
-  if (location.hash === '#rows') $('rows').scrollIntoView();
   // A missing editorial file must never block the search and reader.
   const trails=resolveTrails(accounts, rows);
-  if (trails.length) signs(trails, cfg.sources[0].files['municipal.csv']);
-
+  const csv=cfg.sources[0].files['municipal.csv'];
+  if (trails.length) signs(trails, csv);
+  else $('to-trail').hidden=true;
+  puzzles(entries,csv);
+  if (location.hash === '#rows') $('rows').scrollIntoView();
 }
 function signs(trails, csv) {
   const panel=$('signs');

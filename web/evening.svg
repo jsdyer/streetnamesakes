@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 460" preserveAspectRatio="none">
+  <title>Montréal at dusk with row houses, an iron streetlamp and twin church spires</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#47528d"/><stop offset=".28" stop-color="#d58185"/><stop offset=".56" stop-color="#ffce94"/>
+    </linearGradient>
+    <radialGradient id="lit">
+      <stop stop-color="#ffefa5" stop-opacity=".8"/><stop offset="1" stop-color="#ffce79" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="windows" width="26" height="35" patternUnits="userSpaceOnUse">
+      <path fill="#ffe8b3" d="M6 5h14v21H6z"/>
+      <path stroke="#993f30" stroke-width="2" d="M6 11h14m-7-6v21"/>
+    </pattern>
+    <pattern id="balcony" width="9" height="21" patternUnits="userSpaceOnUse">
+      <path d="M1 0v21m5 0V0" stroke="#203042" stroke-width="2"/>
+    </pattern>
+    <g id="house">
+      <path d="M0 0h77v180H0z" fill="currentColor"/>
+      <path fill="#263549" d="M-3 0h83v9H-3zm8-7h4v9H5zM42-22h13V0H42zM39-24h19v6H39z"/>
+      <path d="M1 15h76v130H1z" fill="url(#windows)"/>
+      <path d="M0 6h77m0 38H0m0 40h77M0 123h77" stroke="#341f35" stroke-width="3"/>
+      <path fill="url(#balcony)" d="M0 27h77v17H0zm0 39h77v18H0zm0 38h77v18H0z"/>
+      <path stroke="#1f2539" d="M0 27h77M0 66h77M0 104h77" stroke-width="2"/>
+    </g>
+    <g id="spire">
+      <path fill="#59384e" d="M-15 0h30v64h-30zM-12 0 0-67 12 0Z"/>
+      <path stroke="#59384e" stroke-width="3" d="M0-80v22m-8-15H8"/>
+      <path stroke="#ffe199" stroke-width="5" d="M-6 10v15M5 10v15"/>
+    </g>
+    <g id="light">
+      <path fill="#263448" d="M-5 1h10v280h-10zm-15 28-8-56h56l-8 56zM-32-27v-7l32-22 32 22v7zM-7-61H7v12H-7z"/>
+      <path d="M-21-22h17v44h-10zm25 0h17l-7 44H4z" fill="#fffaac"/>
+      <circle cy="-1" r="68" fill="url(#lit)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h660v460H0z"/>
+  <g fill="#ffe3a6">
+    <circle cx="321" cy="149" r="56"/>
+    <path d="m40 91 122-6 19 6zm331 15 102-6 36 6zm-140 29 80-5 8 5z" opacity=".8"/>
+    <path d="M167 64h4v4h-4zm4-20h3v3h-3zm300 28h3v3h-3zm37-23h4v4h-4zM47 35h3v3h-3z"/>
+  </g>
+  <path fill="#936078" d="M0 162q118-68 239-22t246 12q86-34 175-56v139H0Z"/>
+  <path fill="#684867" d="M0 214h660v-53l-121 22-43-39-28 24-33 1-40-19-43 16-53-20-13 11-54 3-52-19-66 35L0 123Z"/>
+  <g fill="none" stroke="#282942" stroke-width="3">
+    <path d="M0 18q151 102 330 6Q493 116 660 2M0 40q121 98 293 34M431 42q115 90 229 15"/>
+    <path d="M265 100q7-7 13 1 7-9 14-3m-45-11q5-7 11 0 6-7 11-1m126 34q9-8 16 0 4-6 10-4"/>
+  </g>
+  <g transform="translate(236 168)">
+    <use href="#spire" x="-40"/><use href="#spire" x="35"/>
+    <path fill="#59384e" d="M-54 68V13L-4-9 49 13v55Z"/>
+    <circle cx="-3" cy="18" r="8" fill="#ffe59c"/>
+  </g>
+  <use href="#house" x="-11" y="109" color="#c25948"/>
+  <use href="#house" x="66" y="139" color="#347175"/>
+  <use href="#house" x="143" y="190" color="#b3624d"/>
+  <use href="#house" x="392" y="174" color="#ab5854"/>
+  <use href="#house" x="468" y="143" color="#c68c5d"/>
+  <use href="#house" x="545" y="110" color="#8b4951"/>
+  <use href="#house" x="622" y="127" color="#39736c"/>
+  <use href="#light" x="83" y="128"/><use href="#light" x="570" y="105"/>
+  <path fill="#183348" d="M0 245h660v215H0z"/>
+  <path fill="#243f4d" d="M0 332h660v78H0z"/>
+  <path d="M282 206h21v201h-21zm87 0h21v201h-21z" fill="#81958d"/>
+  <path stroke="#eff6d1" stroke-width="4" d="M281 214v181m87-179v181"/>
+</svg>

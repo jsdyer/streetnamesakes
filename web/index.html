@@ -1,3 +1,61 @@
+<nav id="shortcuts" aria-label="Choose an activity" hidden>
+  <a id="play-sign" href="#puzzle=stanley&amp;view=play">Street puzzles</a>
+  <a href="#lookup">Find a name</a>
+  <a id="history-link" href="?former=1&amp;origin=history#rows">Hidden names</a>
+  <a id="to-trail" href="#sign=gilford.1876">Map stories</a>
+</nav>
+<section id="corner" hidden aria-labelledby="street-question">
+  <div class="street-scene">
+    <div id="location"></div>
+    <div id="board">
+      <div id="board-caption"></div>
+      <div id="tiles" role="group" aria-label="Move one letter to a new position"></div>
+      <strong id="painted-name" hidden></strong>
+    </div>
+    <div id="street-bottom"></div>
+  </div>
+  <div class="clue-card">
+    <div class="round-row">
+      <label for="round">Old sign</label>
+      <select id="round"></select>
+    </div>
+    <div id="lost" hidden>This story is unavailable. Try the first sign.</div>
+    <div id="play-area">
+      <h2 id="street-question" tabindex="-1"></h2>
+      <p id="instruction"></p>
+      <div id="options"></div>
+      <p id="feedback" role="status"></p>
+      <p id="hint" hidden></p>
+      <div class="hint-buttons">
+        <button id="give-hint" class="secondary" aria-controls="hint" aria-expanded="false">Clue</button>
+        <button id="reveal" class="secondary">Show answer</button>
+      </div>
+    </div>
+    <div id="solved" hidden>
+      <h2 id="sign-answer" tabindex="-1"></h2>
+      <p id="fact"></p>
+      <div class="answer-actions">
+        <button id="new-sign">Next sign →</button>
+        <a id="read-one">City entry ↓</a>
+      </div>
+    </div>
+    <div class="puzzle-actions">
+      <button id="again" hidden>Try again</button>
+      <button id="shuffle">Shuffle</button>
+      <button id="copy-sign">Copy puzzle</button>
+      <span id="round-count"></span>
+    </div>
+    <div id="sent" role="status"></div>
+    <input type="text" id="copy-fallback" aria-label="Copy this link" readonly hidden>
+  </div>
+  <details id="evidence-card">
+    <summary><span id="record-no"></span> · <span id="evidence-label"></span></summary>
+    <p>Montréal’s <code>former_name</code> field is blank here. CoolCode found the highlighted spelling in the city’s French <code>history</code> text.</p>
+    <p id="original" lang="fr"></p>
+    <p class="meta" id="reference" lang="fr"></p>
+    <p class="meta">Ville de Montréal · <a id="street-csv">Municipal CSV</a> · Look up the record number in <code>id_rire</code> · Checked {{checked}} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  </details>
+</section>
 <section id="signs" hidden aria-labelledby="puzzle">
   <div class="trail-bar">
     <div id="trails" role="group" aria-label="Montréal name stories"></div>
@@ -39,6 +97,11 @@
     <label>City topic<select id="topic"><option value="">All topics</option></select></label>
     <label class="former"><input type="checkbox" id="former">Has a former name</label>
     <button type="button" class="secondary" id="clear">Clear filters</button>
+  </div>
+  <div class="origin" hidden id="origin-choice">
+    <label for="origin">Where does the earlier name appear?</label>
+    <select id="origin"><option value="">Either source</option><option value="city">City field</option><option value="history">Reviewed histories only</option></select>
+    <span id="coverage"></span>
   </div>
 </form>
 <div class="scope">
